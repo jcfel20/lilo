@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All LOGINs in One Pro</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #1a1a1a; overflow: hidden;
+        }
+        .container {
+            display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+            height: 100vh; gap: 8px; padding: 8px; box-sizing: border-box;
+        }
+        .pane {
+            display: flex; flex-direction: column; background: #ffffff;
+            border-radius: 4px; overflow: hidden; border: 1px solid #444;
+        }
+        .pop-out-zone {
+            flex-grow: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; background: #f8f9fa;
+            text-align: center; padding: 20px;
+        }
+        .toolbar {
+            background: #333; color: white; padding: 6px 12px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .toolbar span { font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        
+        /* Buttons */
+        button {
+            cursor: pointer; background: #007bff; color: white; border: none;
+            padding: 5px 10px; border-radius: 3px; font-size: 11px; font-weight: bold;
+        }
+        button:hover { background: #0056b3; }
+        .btn-refresh { background: #6c757d; }
+        .btn-launch { background: #28a745; }
+        .btn-launch:hover { background: #218838; }
+
+        iframe { flex-grow: 1; width: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="pane">
+        <div class="toolbar">
+            <span>Q2: COGNIZANT COMPASS</span>
+            <button class="btn-refresh" onclick="refreshPopup('q2Win', 'https://compass.talent.cognizant.com/psp/HCMPRD/EMPLOYEE/HRMS/h/?tab=DEFAULT')">Refresh Q2</button>
+        </div>
+        <div class="pop-out-zone">
+            <button class="btn-launch" onclick="launchQuadrant('https://compass.talent.cognizant.com/psp/HCMPRD/EMPLOYEE/HRMS/h/?tab=DEFAULT', 'q2Win', 2)">Launch HCM</button>
+        </div>
+    </div>
+
+    <div class="pane">
+        <div class="toolbar">
+            <span>Q1: LILO TOOL</span>
+            <button class="btn-refresh" onclick="refreshPopup('q1Win', 'https://script.google.com/a/macros/google.com/s/AKfycbwEC9qADsNArOCY1RuEYJ3NQZ2At4r6U_28CnP-SG0wRn6bcVCiypGNsODzZfobhAJAQQ/exec')">Refresh Q1</button>
+        </div>
+        <div class="pop-out-zone">
+            <button class="btn-launch" onclick="launchQuadrant('https://script.google.com/a/macros/google.com/s/AKfycbwEC9qADsNArOCY1RuEYJ3NQZ2At4r6U_28CnP-SG0wRn6bcVCiypGNsODzZfobhAJAQQ/exec', 'q1Win', 1)">Launch LILO TOOL</button>
+        </div>
+    </div>
+
+    <div class="pane">
+        <div class="toolbar">
+            <span>Q3: ATTENDANCE CHECKER</span>
+            <button class="btn-refresh" onclick="refreshFrame('frame3')">Refresh Tracker 1</button>
+        </div>
+        <iframe id="frame3" src="https://docs.google.com/spreadsheets/d/1TD8vehbvQs8w085t-BF6aDV2ArB26cepgt2wVSVeCa0/edit?resourcekey=0-c87ZEbbdgZdOkMD3mLfzMQ&gid=985193831#gid=985193831"></iframe>
+    </div>
+
+    <div class="pane">
+        <div class="toolbar">
+            <span>Q4: SCREENSHOT TRACKER</span>
+            <button class="btn-refresh" onclick="refreshFrame('frame4')">Refresh Tracker 2</button>
+        </div>
+        <iframe id="frame4" src="https://docs.google.com/spreadsheets/d/1tA2RWbB8A3aAqwuf4J1ZTsKlwZ4n54_I46IvQlSFg5s/edit?resourcekey=0-fH470MJBiVl3sv5U7G16wg&gid=820903201#gid=820903201"></iframe>
+    </div>
+</div>
+
+<script>
+    const activeWindows = {};
+
+    // Refresh Internal Frames (Q3 & Q4)
+    function refreshFrame(id) {
+        const iframe = document.getElementById(id);
+        iframe.src = iframe.src;
+    }
+
+    // Refresh External Popups (Q1 & Q2)
+    function refreshPopup(winId, url) {
+        if (activeWindows[winId] && !activeWindows[winId].closed) {
+            activeWindows[winId].location.href = url;
+            activeWindows[winId].focus();
+        } else {
+            alert("Please launch the window first.");
+        }
+    }
+
+    function launchQuadrant(url, winId, quadrant) {
+        const qWidth = screen.availWidth / 2;
+        const qHeight = screen.availHeight / 2;
+        let top = 0, left = 0;
+
+        if (quadrant === 1) { left = qWidth; top = 0; } 
+        else if (quadrant === 2) { left = 0; top = 0; }
+
+        activeWindows[winId] = window.open(
+            url, 
+            winId, 
+            `width=${qWidth},height=${qHeight},top=${top},left=${left},toolbar=no,menubar=no,status=no,resizable=yes`
+        );
+    }
+
+    // "Stay on Top" Simulation
+    setInterval(() => {
+        for (const id in activeWindows) {
+            if (activeWindows[id] && !activeWindows[id].closed) {
+                activeWindows[id].focus();
+            }
+        }
+    }, 1500); // 1.5 seconds is slightly less aggressive but effective
+</script>
+
+</body>
+</html>
